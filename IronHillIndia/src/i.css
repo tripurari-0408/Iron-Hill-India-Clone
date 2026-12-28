@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+/* Updated: global sizing prevents overflow on narrow screens */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #fff;
+  color: #111;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+
+
+/* Updated: header navigation wraps cleanly on phones */
+
+
+
+
+.nav-link {
+  font-size: clamp(0.75rem, 1.5vw, 1rem);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: #f97316;
+  text-underline-offset: 0.25rem;
+}
+
+.nav-logo {
+  width: clamp(4rem, 8vw, 5.5rem);
+  height: auto;
+}
+
+/* Updated: hero uses viewport-friendly height and fluid typography */
+.hero-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(18rem, 55vw, 34rem);
+  margin: clamp(0.75rem, 2vw, 1.5rem);
+  padding: clamp(1.5rem, 5vw, 4rem);
+  background:
+    linear-gradient(rgb(0 0 0 / 35%), rgb(0 0 0 / 35%)),
+    url("https://static.vecteezy.com/system/resources/thumbnails/071/507/844/small_2x/close-up-dark-gray-leather-texture-background-with-subtle-lighting-effects-for-design-photo.jpg")
+      center / cover no-repeat;
+  text-align: center;
+}
+
+.hero-logo {
+  width: min(90%, 31rem);
+  height: auto;
+}
+
+.hero-title {
+  margin: clamp(1.5rem, 5vw, 4rem) 0 0;
+  color: #fff;
+  font-size: clamp(1.25rem, 4vw, 2.5rem);
+  line-height: 1.2;
+}
+
+/* Updated: brew cards adapt from one column to five columns */
+.brew-section {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 7vw, 6rem) clamp(1rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.section-title {
+  margin: 0 0 clamp(2rem, 5vw, 4rem);
+  font-size: clamp(1.75rem, 5vw, 3rem);
+}
+
+.brew-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  align-items: stretch;
+}
+
+.brew-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  border: 1px solid #e5e5e5;
+  border-radius: 0.75rem;
+  font-size: clamp(0.75rem, 1.5vw, 1rem);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.brew-card:hover,
+.brew-card:focus-visible {
+  transform: translateY(-0.25rem);
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 12%);
+}
+
+.brew-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border-radius: 0.5rem;
+}
+
+.view-all {
+  display: inline-block;
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+  padding: 0.75rem 1.25rem;
+  border: 2px solid #111;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.view-all:hover,
+.view-all:focus-visible {
+  background: #111;
+  color: #fff;
+}
+
+/* Updated: stats switch from horizontal overflow to a centered grid */
+.stats-section {
+  padding: clamp(2.5rem, 7vw, 6rem) clamp(1rem, 4vw, 3rem);
+  background:
+    linear-gradient(rgba(77, 61, 61, 0.78), rgb(255 255 255 / 78%)),
+    url("https://ironhillindia.com/images/largest-brew-flag.svg")
+      center / cover no-repeat;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  max-width: 75rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.stat h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 3.25rem);
+}
+
+.stat h3 {
+  margin: 0.25rem 0 0;
+  font-size: clamp(0.75rem, 1.5vw, 1rem);
+}
+
+.stats-logo {
+  width: clamp(5rem, 10vw, 8rem);
+  height: auto;
+  margin: auto;
+}
+
+/* Updated: culture layout stacks on small screens */
+.culture-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 7vw, 6rem) clamp(1rem, 4vw, 3rem);
+}
+
+.culture-image {
+  width: 100%;
+  max-height: 28rem;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+
+.culture-copy h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.culture-copy p {
+  margin: 0;
+  color: #555;
+  font-size: clamp(1rem, 1.8vw, 1.125rem);
+  line-height: 1.7;
+}
+
+/* Updated: tablet layout keeps cards and stats readable */
+@media (max-width: 900px) {
+  .brew-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats-logo {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* Updated: phone layout removes fixed widths and stacks content */
+@media (max-width: 600px) {
+  .nav-list {
+    gap: 0.75rem 1rem;
+  }
+
+  .nav-logo {
+    order: -1;
+    flex-basis: 100%;
+    margin: 0 auto 0.25rem;
+  }
+
+  .hero-section {
+    min-height: 16rem;
+    margin: 0.75rem;
+  }
+
+  .brew-grid,
+  .stats-grid,
+  .culture-section {
+    grid-template-columns: 1fr;
+  }
+
+  .brew-card {
+    max-width: 24rem;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .stats-logo {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .culture-section {
+    text-align: center;
+  }
+}
