@@ -1,6 +1,93 @@
 import "./App.css";
+import { useEffect, useState } from "react";
+
+const beerCards = [
+  {
+    src: "https://ironhillindia.com/images/beers_logos/afterlife_ale.png",
+    alt: "beerCard1",
+  },
+  {
+    src: "https://ironhillindia.com/images/beers_logos/lost_lager.png",
+    alt: "beerCard2",
+  },
+  {
+    src: "https://ironhillindia.com/images/beers_logos/native_secrets.png",
+    alt: "beerCard3",
+  },
+  {
+    src: "https://ironhillindia.com/images/beers_logos/season_final.png",
+    alt: "beerCard4",
+  },
+  {
+    src: "https://ironhillindia.com/images/beers_logos/sinnerman_stout.png",
+    alt: "beerCard5",
+  },
+  {
+    src: "https://ironhillindia.com/images/beers_logos/wonderland_and_wheat.png",
+    alt: "beerCard6",
+  },
+  {
+    src: "https://ironhillindia.com/images/beers_logos/sincity_cider.png",
+    alt: "beerCard7",
+  },
+  {
+    src: "https://ironhillindia.com/images/beers_logos/world_series.png",
+    alt: "beerCard8",
+  },
+];
+
+const handleDrinksPdfOpen = () => {
+  if (drinksPdf) {
+    const url = URL.createObjectURL(drinksPdf);
+    window.location.href = url;
+  }
+};
+const handleFoodPdfOpen = () => {
+  if (foodPdf) {
+    const url = URL.createObjectURL(foodPdf);
+    window.location.href = url;
+  }
+};
 
 function App() {
+  const [visibleCount, setVisibleCount] = useState(() =>
+    window.matchMedia("(max-width: 500px)").matches ? 4 : 1,
+  );
+  const [index, setIndex] = useState(0);
+  const [transitionEnabled, setTransitionEnabled] = useState(true);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 639px)");
+    const updateVisibleCount = () => {
+      setVisibleCount(mediaQuery.matches ? 4 : 6);
+      setIndex(0);
+    };
+
+    updateVisibleCount();
+    mediaQuery.addEventListener("change", updateVisibleCount);
+    return () => mediaQuery.removeEventListener("change", updateVisibleCount);
+  }, []);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setIndex((currentIndex) => currentIndex + 1);
+    }, 3000);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const handleTransitionEnd = () => {
+    if (index < beerCards.length) return;
+
+    setTransitionEnabled(false);
+    setIndex(0);
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => setTransitionEnabled(true));
+    });
+  };
+
+  const carouselCards = [...beerCards, ...beerCards.slice(0, visibleCount)];
+
   return (
     <main className="w-full overflow-hidden">
       <header className="p-[clamp(0.75rem, 2vm, 1.25rem)] bg-white w-full fixed">
@@ -48,9 +135,9 @@ function App() {
         />
         <h2 className="m-1.5 h-12 text-white">ONE FOR ALL, ALL FOR ONE.</h2>
       </div>
-      <div className="max-w-90 m-auto p-4 text-center">
+      <div className="max-w-90 sm:max-w-300 m-auto p-4 text-center">
         <h1 className="m-0.5 text-4xl">BREW HOUSES</h1>
-        <div className="grid grid-cols-2 gap-4 md:hidden">
+        <div className="grid sm:grid-cols-4 gap-4 ">
           <a
             className="flex flex-col items-center justify-center p-1 border-2 border-bs-0 font-semibold"
             href="https://ironhillindia.com/kanakapura-road.html"
@@ -126,19 +213,19 @@ function App() {
         </div>
       </section>
 
-      <div class="flex flex-col gap-2 mr-60 ml-60 mt-30 mb-30 sm:flex-row sm:items-center sm:gap-6 sm:py-4">
+      <div className="flex flex-col gap-2 mr-60 ml-60 mt-30 mb-30 sm:flex-row sm:items-center sm:gap-6 sm:py-4">
         <img
-          class="mx-auto block h-50 rounded-sm sm:mx-0 sm:shrink-0"
+          className="mx-auto block h-50 rounded-sm sm:mx-0 sm:shrink-0"
           src="https://img.magnific.com/free-photo/closeup-shot-beautiful-butterfly-with-interesting-textures-orange-petaled-flower_181624-7640.jpg?semt=ais_hybrid&w=740&q=80"
           alt=""
         />
-        <div class="space-y-2 sm:text-left m-12">
-          <div class="space-y-0.5 ">
-            <h2 class="text-lg text-center font-semibold text-black">
+        <div className="space-y-2 sm:text-left m-12">
+          <div className="space-y-0.5 ">
+            <h2 className="text-lg text-center font-semibold text-black">
               THE IRONHILL CULTURE
             </h2>
           </div>
-          <p class="">
+          <p>
             Lorem ipsum dolor, sit amet consectetur adipisicing elit. Excepturi,
             laudantium non! Aut nihil, deserunt praesentium dolorem aliquam
             debitis quibusdam magni a voluptate ut modi maxime qui fugiat nam
@@ -146,14 +233,14 @@ function App() {
           </p>
         </div>
       </div>
-      <div class="flex flex-col gap-2 mr-60 ml-60 mt-30 mb-30 sm:flex-row sm:items-center sm:gap-6 sm:py-4">
-        <div class="space-y-2 sm:text-left m-12">
-          <div class="space-y-0.5 ">
-            <h2 class="text-lg text-center font-semibold text-black">
+      <div className="flex flex-col gap-2 mr-60 ml-60 mt-30 mb-30 sm:flex-row sm:items-center sm:gap-6 sm:py-4">
+        <div className="space-y-2 sm:text-left m-12">
+          <div className="space-y-0.5 ">
+            <h2 className="text-lg text-center font-semibold text-black">
               THE IRONHILL EXPERIENCE
             </h2>
           </div>
-          <p class="">
+          <p>
             Lorem ipsum dolor, sit amet consectetur adipisicing elit. Excepturi,
             laudantium non! Aut nihil, deserunt praesentium dolorem aliquam
             debitis quibusdam magni a voluptate ut modi maxime qui fugiat nam
@@ -161,24 +248,24 @@ function App() {
           </p>
         </div>
         <img
-          class="mx-auto block h-50 rounded-sm sm:mx-0 sm:shrink-0"
+          className="mx-auto block h-50 rounded-sm sm:mx-0 sm:shrink-0"
           src="https://images.pexels.com/photos/41260463/pexels-photo-41260463.jpeg"
           alt=""
         />
       </div>
-      <div class="flex flex-col gap-2 mr-60 ml-60 mt-30 mb-30 sm:flex-row sm:items-center sm:gap-6 sm:py-4">
+      <div className="flex flex-col gap-2 mr-60 ml-60 mt-30 mb-30 sm:flex-row sm:items-center sm:gap-6 sm:py-4">
         <img
-          class="mx-auto block h-50 rounded-sm sm:mx-0 sm:shrink-0"
+          className="mx-auto block h-50 rounded-sm sm:mx-0 sm:shrink-0"
           src="https://images.pexels.com/photos/41752582/pexels-photo-41752582.jpeg"
           alt=""
         />
-        <div class="space-y-2 sm:text-left m-12">
-          <div class="space-y-0.5 ">
-            <h2 class="text-lg text-center font-semibold text-black">
+        <div className="space-y-2 sm:text-left m-12">
+          <div className="space-y-0.5 ">
+            <h2 className="text-lg text-center font-semibold text-black">
               THE IRONHILL CREW
             </h2>
           </div>
-          <p class="">
+          <p>
             Lorem ipsum dolor, sit amet consectetur adipisicing elit. Excepturi,
             laudantium non! Aut nihil, deserunt praesentium dolorem aliquam
             debitis quibusdam magni a voluptate ut modi maxime qui fugiat nam
@@ -186,6 +273,54 @@ function App() {
           </p>
         </div>
       </div>
+      <section className="w-full h-100 border-0 rounded-lg m-8 min-h-auto sm:mt-auto bg-linear-0 bg-[url('https://images.pexels.com/photos/7001355/pexels-photo-7001355.jpeg')] bg-cover bg-center bg-no-repeat">
+        <h1 className="text-center uppercase text-3xl  pt-10">beers</h1>
+
+        <div className="overflow-hidden gap-x-20">
+          <div
+            className="flex"
+            onTransitionEnd={handleTransitionEnd}
+            style={{
+              transform: `translateX(-${index * (100 / visibleCount)}%)`,
+              transition: transitionEnabled
+                ? "transform 700ms ease-in-out"
+                : "none",
+            }}
+          >
+            {carouselCards.map((beerCard, cardIndex) => (
+              <div
+                key={`${beerCard.alt}-${cardIndex}`}
+                className="flex min-w-0 items-center justify-center"
+                style={{ flex: `0 0 ${100 / visibleCount}%` }}
+              >
+                <img
+                  className="max-w-full h-auto"
+                  src={beerCard.src}
+                  alt={beerCard.alt}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="w-full h-fit text-2xl text-center text-bold text-shadow-2xs justify-center flex bg-black p-30 m-6 uppercase gap-5">
+        <div className="bg-pink-300 items-center">
+          <div
+            className="bg-pink-300 border-3 border-orange-300 m-4"
+            onClick={handleFoodPdfOpen}
+          >
+            <div className="m-20">food menu</div>
+          </div>
+        </div>
+        <div className="bg-orange-300 items-center">
+          <div
+            className="bg-orange-300 border-3 border-pink-300 m-4"
+            onClick={handleDrinksPdfOpen}
+          >
+            <div className="m-20">Drinks menu</div>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
