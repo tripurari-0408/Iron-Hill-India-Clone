@@ -321,6 +321,88 @@ function App() {
           </div>
         </div>
       </section>
+      <section className="m-4 flex w-full h-160">
+        <div className="bg-pink-200">
+          <h1 className="m-20 text-4xl text-bold">Blog</h1>
+          <p className="m-20 ">
+            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Nesciunt,
+            debitis veritatis? Inventore soluta molestiae necessitatibus
+            blanditiis!
+          </p>
+          <h3 className="m-20 mt-60">Coming Soon...</h3>
+        </div>
+        <div className="text-white bg-black">
+          <h1 className="m-20 text-4xl text-bold">Rewards program</h1>
+          <p className="m-20 ">
+            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Nesciunt,
+            debitis veritatis? Inventore soluta molestiae necessitatibus
+            blanditiis!
+          </p>
+          <h3 className="m-20 mt-60">Coming Soon...</h3>
+        </div>
+      </section>
+      <section className="m-4 flex w-full h-160">
+        <div className="bg-pink-200 w-full">
+          <h1 className="m-20 text-4xl text-bold">Media</h1>
+          <div className="gap-3 m-4 flex-col">
+            <a
+              className="w-1"
+              href="https://economictimes.indiatimes.com/news/economy/finance/sunil-kumar-singh-appointed-new-cbdt-chairman/articleshow/137151483.cms"
+            >
+              <img
+                src="https://images.pexels.com/photos/38748859/pexels-photo-38748859.jpeg"
+                alt=""
+              />
+            </a>
+          </div>
+        </div>
+        <div className="bg-black w-full p-4 flex flex-col">
+          <h1 className="m-20 text-white text-4xl text-bold">Contact us</h1>
+          <input className="bg-white p-3 m-4" type="text" placeholder="Name" />
+          <input className="bg-white p-3 m-4" type="text" placeholder="Email" />
+          <input className="bg-white p-3 m-4" type="text" placeholder="Phone" />
+          <input
+            className="bg-white p-10 m-4"
+            type="text"
+            placeholder="Message"
+          />
+        </div>
+      </section>
+      <footer class="bg-black text-white px-6 md:px-10 py-10">
+        <div class="max-w-7xl mx-auto">
+          <div class="flex justify-center items-center mb-8">
+            <a href="/">
+              <img
+                src="https://ironhillindia.com/images/ironhill-logo-white-bottom.svg"
+                alt="footer logo"
+              />
+            </a>
+          </div>
+          <div class="flex flex-wrap gap-60 justify-center border-white/10 pt-8">
+            <a href="/" class="text-gray-400 hover:text-white transition">
+              ABOUT US
+            </a>
+            <a href="/about" class="text-gray-400 hover:text-white transition">
+              CRAFT BEER
+            </a>
+            <a
+              href="/services"
+              class="text-gray-400 hover:text-white transition"
+            >
+              BREW HOUSES
+            </a>
+            <a
+              href="/contact"
+              class="text-gray-400 hover:text-white transition"
+            >
+              FRANCHISE
+            </a>
+          </div>
+          <div class="border-white/10 mt-8 pt-6 text-center">
+            <p class="text-sm text-gray-500">© 2026 Crafted by Tripurari Kumar</p>
+          </div>
+        </div>
+      </footer>
     </main>
   );
 }
